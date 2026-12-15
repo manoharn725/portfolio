@@ -55,7 +55,12 @@ const Card = ({
                   <div
                     key={index}
                     style={{
-                      backgroundImage: `var(--${developer.projectDeveloperImage}-img)`,
+                      backgroundImage: `var(--${
+                        developer.projectDeveloperImage &&
+                        developer.projectDeveloperImage !== "#"
+                          ? developer.projectDeveloperImage
+                          : "man"
+                      }-img)`,
                     }}
                     className="developer__image"
                     data-developer-name={developer.projectDeveloperName}

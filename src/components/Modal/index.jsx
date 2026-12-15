@@ -22,7 +22,12 @@ const Modal = ({ isDevelopers = false, developer = {}, onClose }) => {
           >
             <div
               style={{
-                backgroundImage: `var(--${developer.projectDeveloperImage === '#' ? 'man' : developer.projectDeveloperImage}-img)`,
+                backgroundImage: `var(--${
+                  developer.projectDeveloperImage &&
+                  developer.projectDeveloperImage !== "#"
+                    ? developer.projectDeveloperImage
+                    : "man"
+                }-img)`,
               }}
               className="modal__box--developer-image developer__image"
             ></div>
