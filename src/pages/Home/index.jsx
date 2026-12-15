@@ -83,7 +83,12 @@ const Home = () => {
           </div> */}
 
           <div className="about__section--descripation">
-            Full-Stack Developer with 3 years of experience building high-performance, responsive, and user-focused web applications using React.js, JavaScript, TypeScript, Node.js, Express.js, and PostgreSQL. Skilled in scalable UI architecture, Micro Frontends, reusable component design, state management with Redux Toolkit and Context API, RESTful API development and integration, database management, and application performance optimization. Experienced in developing secure, maintainable, and production-ready applications across the frontend and backend. Proficient in AI-assisted development using GitHub Copilot to accelerate development and improve code quality, with a strong focus on delivering seamless end-to-end user experiences.
+            Full-Stack Developer with 3 years of experience specializing in frontend development using React.js, JavaScript,
+TypeScript, and modern web technologies. Skilled in building high-performance, responsive, and scalable user interfaces,
+Micro Frontend architecture, reusable components, state management using Redux Toolkit and Context API, and
+frontend performance optimization. Experienced in backend development using Node.js, Express.js, and RESTful APIs,
+along with PostgreSQL database management, including role-based access control and user permission management.
+Adept at developing production-ready applications with maintainable architecture and seamless API integration.
           </div>
         </div>
       </section>
