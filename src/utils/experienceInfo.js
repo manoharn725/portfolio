@@ -98,8 +98,8 @@ export const experience = [
   },
   {
     companyUrl: "https://www.ibm.com/in-en",
-    companyLogo: "ibm-logo",
-    companyName: "IBM",
+    companyLogo: "experis_it-logo",
+    companyName: "Experis IT",
     designation: [
       {
         designationTitle: "Software Developer",
