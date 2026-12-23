@@ -11,6 +11,8 @@
     padding: 2.5rem;
     gap: 10px;
     border-radius: 10px;
+    background-color: $color-base-2;
+    color: $default-color;
     box-shadow: 3px 4px 8px 0px $color-grey-dark-1;
     --aspect-ratio: 16 / 9;
   }
@@ -53,9 +55,6 @@
     &--top {
       & ul {
         & li {
-          &:not(:first-child) {
-            background-image: var(--right-arrow-img);
-          }
           list-style: none;
 
           padding-left: 25px;
@@ -64,6 +63,10 @@
           background-repeat: no-repeat;
           font-size: 1.4rem;
           font-weight: 300;
+
+          &:not(:first-child) {
+            background-image: var(--right-arrow-img);
+          }
         }
       }
     }
@@ -105,7 +108,7 @@
               transform: translate(0px, 0px) rotate(25deg);
               transition: all 0.5s ease;
               opacity: 0;
-              color: $color-black;
+              color: $default-color;
             }
             &::after {
               content: "";

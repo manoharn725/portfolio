@@ -5,8 +5,17 @@ const ToggleButton = () => {
   const { isDarkTheme, toggleTheme } = useTheme();
 
   return (
-    <div className="toggle-button" onClick={toggleTheme}>
-      <div className={`theme-${isDarkTheme ? "dark" : "light"}`} />
+    <button
+      className="toggle-button"
+      type="button"
+      onClick={toggleTheme}
+      aria-label={`Switch to ${isDarkTheme ? "light" : "dark"} theme`}
+      aria-pressed={isDarkTheme}
+    >
+      <span
+        className={`theme-${isDarkTheme ? "dark" : "light"}`}
+        aria-hidden="true"
+      />
       <span
         style={{
           backgroundImage: `var(--${
@@ -15,8 +24,9 @@ const ToggleButton = () => {
           backgroundPosition: `${isDarkTheme ? "4px" : "34px"} center`,
         }}
         className="toggle-button__slider"
+        aria-hidden="true"
       ></span>
-    </div>
+    </button>
   );
 };
 export default ToggleButton;

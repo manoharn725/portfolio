@@ -1,38 +1,80 @@
 import CatLoader from "../../components/CatLoader";
 import Button from "../../components/Button";
 import Card from "../../components/Card";
+import { useTheme } from "../../context/Theme/useThemeContext";
 import "./index.scss";
 
+const colorPalettes = {
+  light: [
+    { name: "Background", hex: "#F8FAFC", text: "#1F2937" },
+    { name: "Surface", hex: "#FFFFFF", text: "#1F2937" },
+    { name: "Muted surface", hex: "#EEF1F7", text: "#1F2937" },
+    { name: "Primary text", hex: "#1F2937", text: "#FFFFFF" },
+    { name: "Secondary text", hex: "#596579", text: "#FFFFFF" },
+    { name: "Primary", hex: "#FFC107", text: "#212529" },
+    { name: "Primary hover", hex: "#FFE207", text: "#212529" },
+    { name: "Secondary", hex: "#C2413A", text: "#FFFFFF" },
+    { name: "Link", hex: "#C2413A", text: "#FFFFFF" },
+    { name: "Tertiary", hex: "#117A8B", text: "#FFFFFF" },
+    { name: "Error", hex: "#B42318", text: "#FFFFFF" },
+  ],
+  dark: [
+    { name: "Background", hex: "#111318", text: "#F3F4F6" },
+    { name: "Surface", hex: "#1B1F27", text: "#F3F4F6" },
+    { name: "Muted surface", hex: "#252A34", text: "#F3F4F6" },
+    { name: "Primary text", hex: "#F3F4F6", text: "#111318" },
+    { name: "Secondary text", hex: "#A1A1AA", text: "#111318" },
+    { name: "Primary", hex: "#FFC107", text: "#212529" },
+    { name: "Primary hover", hex: "#FFA007", text: "#212529" },
+    { name: "Secondary", hex: "#FF8A80", text: "#111318" },
+    { name: "Link", hex: "#FF8A80", text: "#111318" },
+    { name: "Tertiary", hex: "#4ED4E5", text: "#111318" },
+    { name: "Error", hex: "#FDA4AF", text: "#311015" },
+  ],
+};
+
 const DesignSystem = () => {
-  const colors = [
-    "Default Color",
-    "Primary",
-    "Primary Light",
-    "Primary Dark",
-    "Secondary",
-    "Secondary Light",
-    "Secondary Dark",
-    "Tertiary",
-    "Tertiary Light",
-    "Tertiary Dark",
-    "Base 1",
-    "Base 2",
-    "Gray Dark 1",
-    "Gray Dark 2",
-    "Transperant",
-    "Black",
-  ];
+  const { isDarkTheme } = useTheme();
 
   return (
     <div className="container">
       <section className="design-system-colors">
         <h1 className="typography__heading shadow-text">Colors</h1>
-        <div className="design-system-colors__container">
-          {colors.map((color) => (
-            <p key={color} className="design-system-color__box">
-              {color}
-            </p>
-          ))}
+        <p className="design-system-colors__description">
+          Portfolio colors for readable text, surfaces, and actions.
+        </p>
+        <div className="design-system-palettes">
+          {Object.entries(colorPalettes).map(([theme, colors]) => {
+            const isActive = theme === (isDarkTheme ? "dark" : "light");
+
+            return (
+              <article className="design-system-palette" key={theme}>
+                <header className="design-system-palette__header">
+                  <h2 className="design-system-palette__title">
+                    {theme === "dark" ? "Dark theme" : "Light theme"}
+                  </h2>
+                  {isActive && (
+                    <span className="design-system-palette__badge">Active</span>
+                  )}
+                </header>
+                <div className="design-system-colors__container">
+                  {colors.map(({ name, hex, text }) => (
+                    <div
+                      className="design-system-color__box"
+                      key={name}
+                      style={{
+                        "--swatch-color": hex,
+                        "--swatch-text-color": text,
+                      }}
+                    >
+                      <span className="design-system-color__name">{name}</span>
+                      <code>{hex}</code>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
       <section className="design-system-typography">
