@@ -1,26 +1,36 @@
 import { Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
-import Home from "./pages/Home";
-import Topbar from "./components/Topbar";
-import Footer from "./components/Footer";
-import PageNotFound from "./pages/PageNotFound";
-import CatLoader from "./components/CatLoader";
+import { Flex, Layout } from "antd";
+import Topbar from "./components/Topbar/Topbar";
+import Footer from "./components/Footer/Footer";
+import CatLoader from "./components/CatLoader/CatLoader";
+import BackToTop from "./components/BackToTop/BackToTop";
+import PageNotFound from "./pages/PageNotFound/PageNotFound";
 
-//Lazy loading
-const DesignSystem = lazy(()=> import('./pages/DesignSystem'));
+const Home = lazy(() => import("./pages/Home/Home"));
+const DesignSystem = lazy(() => import("./pages/DesignSystem/DesignSystem"));
+const PageLoader = () => (
+  <Flex align="center" justify="center" style={{ minHeight: "60vh" }}>
+    <CatLoader height="220px" />
+  </Flex>
+);
 
 const App = () => {
   return (
-    <div className="app">
+    <Layout className="app" style={{ minHeight: "100vh" }}>
       <Topbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/design-system" element={<Suspense fallback={<CatLoader />}><DesignSystem /></Suspense>} />
-        {/* <Route path="/page-not-found" element={<PageNotFound />} /> */}
-        <Route path="*" element={<PageNotFound />} />
-      </Routes>
+      <Layout.Content style={{ flex: "1 0 auto" }}>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/design-system" element={<DesignSystem />} />
+            <Route path="*" element={<PageNotFound />} />
+          </Routes>
+        </Suspense>
+      </Layout.Content>
       <Footer />
-    </div>
+      <BackToTop />
+    </Layout>
   );
 };
 export default App;

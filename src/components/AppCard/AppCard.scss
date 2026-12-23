@@ -1,0 +1,56 @@
+.project-card {
+  &.ant-card {
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .ant-card-cover {
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+  }
+
+  &__summary {
+    display: flow-root;
+  }
+
+  &__icon {
+    float: left;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    margin-right: 1.5rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background-clip: padding-box;
+    shape-outside: circle(50% at 50% 50%);
+    -webkit-clip-path: circle(50% at 50% 50%);
+    clip-path: circle(50% at 50% 50%);
+  }
+
+  &__title {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  &__description {
+    display: block;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  &__developer-avatar {
+    transition: transform 0.5s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+}

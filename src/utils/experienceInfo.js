@@ -78,7 +78,7 @@ export const experience = [
   {
     companyUrl: "https://signanthealth.com/",
     companyLogo: "signant-health-logo",
-    companyName: "SigantHealth",
+    companyName: "Signant Health",
     designation: [
       {
         designationTitle: "SDE - 1",
